@@ -1,0 +1,33 @@
+# STM32CubeIDE / CubeMX
+Debug/
+Release/
+.metadata/
+.settings/
+*.launch
+.mxproject
+# ST HAL/CMSIS: regenerate from the .ioc with STM32Cube FW_F4 V1.28.3
+firmware/stm32-f446re/smart_monitoring_system_STM32/Drivers/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# KiCad
+.history/
+*.kicad_prl
+*.bak
+*-backups/
+fp-info-cache
+~*.lck
+
+# Personal, Windows and Office
+/Reports/
+Thumbs.db
+desktop.ini
+~$*
