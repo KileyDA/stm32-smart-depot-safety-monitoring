@@ -59,7 +59,21 @@ ADDR=0x$("$GCC_BIN/arm-none-eabi-nm" firmware/bare-metal-stm32f446re/Debug/fw.el
 "$OPENOCD_BIN/openocd" -f interface/stlink.cfg -f target/stm32f4x.cfg -c "init; reset run; shutdown"
 ```
 
-There are no automated tests or CI. PIR motion cannot be faked safely, because the sensor drives PA1.
+The firmware has no automated tests, and there is no CI. PIR motion cannot be faked safely, because the sensor drives PA1.
+
+## Python unit tests
+
+Follow `dashboard/tests/test_protocol.py` as the example. Run from `dashboard/` (needs `pytest`):
+
+```bash
+./.venv/Scripts/python.exe -m pytest -v
+```
+
+- Parametrize cases that share an expected result, instead of writing one test function each.
+- Add a case only if it covers a check or a realistic fault that no existing case covers, such as `STATE,23STATE,2345,0,1,1,35` (two messages run together after lost serial data).
+- Do not add variations of a case that is already covered. They are bloat, even if they pass.
+- Test log messages with `caplog`: one case per rejection reason, checking the exact text.
+- Add only the cases the user asked for. If a test fails, report it; do not change the code to make it pass unless asked.
 
 ## Hardware facts
 
