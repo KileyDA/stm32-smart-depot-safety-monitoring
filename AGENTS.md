@@ -61,6 +61,10 @@ ADDR=0x$("$GCC_BIN/arm-none-eabi-nm" firmware/bare-metal-stm32f446re/Debug/fw.el
 
 The firmware has no automated tests, and there is no CI. PIR motion cannot be faked safely, because the sensor drives PA1.
 
+## Python rules
+
+- Prefer `logging` over `print`. Use a module-level `logger = logging.getLogger(__name__)`, so tests can check the messages with `caplog`.
+
 ## Python unit tests
 
 Follow `dashboard/tests/test_protocol.py` as the example. Run from `dashboard/` (needs `pytest`):
