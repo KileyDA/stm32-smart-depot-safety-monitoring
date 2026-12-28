@@ -18,7 +18,7 @@ STATUS_LOG = str(
 @pytest.mark.parametrize(
     "data, level, expected_log",
     [
-        (b"STM32 READY\r\n", logging.INFO, "STM32 initialized successfully"),
+        (b"STM32 READY\r\n", logging.INFO, "STM32 initialized successfully!"),
         (b"STATE,2345,0,1,1,35\n", logging.INFO, STATUS_LOG),
         (b"STATE,2345,0,1,1,35\r\n", logging.INFO, STATUS_LOG),
         (b"STATE,2345,0,1,1,35   \r\n", logging.INFO, STATUS_LOG),

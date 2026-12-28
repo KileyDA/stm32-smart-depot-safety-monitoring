@@ -16,7 +16,7 @@ def process_data(data):
     message = data.decode("utf-8", errors="replace").strip()
 
     if message == "STM32 READY":
-        logger.info("STM32 initialized successfully")
+        logger.info("STM32 initialized successfully!")
         return
 
     status = parse_status(message)
